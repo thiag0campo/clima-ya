@@ -8,4 +8,7 @@ export function showMessage(text) {
 export function setLoading(isLoading) {
   button.disabled = isLoading;
   button.textContent = isLoading ? 'Buscando...' : 'Buscar';
+  document.querySelectorAll('#unit-selector button').forEach((unitButton) => {
+  unitButton.disabled = isLoading;
+});
 }

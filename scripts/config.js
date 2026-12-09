@@ -6,6 +6,8 @@ MAX_HISTORY: 5,
   MIN_QUERY_LENGTH: 2,
   MAX_RESULTS: 10,
   LANGUAGE: 'es',
+  UNIT_KEY: 'climaya-unit',
+DEFAULT_UNIT: 'celsius',
 };
 
 export const WEATHER_CODES = {

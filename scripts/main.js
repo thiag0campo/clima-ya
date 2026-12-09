@@ -6,14 +6,19 @@ import { renderWeather, hideWeather } from './ui/weatherCard.js';
 import { showMessage, setLoading } from './ui/status.js';
 import { getHistory, addToHistory, removeFromHistory } from './services/HistoryService.js';
 import { renderHistory } from './ui/historyList.js';
+import { getUnit, saveUnit } from './services/unitService.js';
+import { markUnit, onUnitChange } from './ui/unitSelector.js';
+
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
+let currentCity = null;
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   showMessage('');
   hideResults();
   hideWeather();
+  currentCity = null;
 
   const name = input.value.trim();
 
@@ -51,13 +56,14 @@ form.addEventListener('submit', async (event) => {
 });
 
 async function selectCity(city) {
+    currentCity = city;
   hideResults();
   hideWeather();
   setLoading(true);
   showMessage('Cargando información del clima...');
 
   try {
-    const weather = await getWeather(city);
+   const weather = await getWeather(city, getUnit());
     renderWeather(weather);
     addToHistory(city);
 updateHistory();
@@ -69,6 +75,7 @@ updateHistory();
     setLoading(false);
   }
 }
+
 function updateHistory() {
   renderHistory(getHistory(), selectCity, (id) => {
     removeFromHistory(id);
@@ -77,3 +84,11 @@ function updateHistory() {
 }
 
 updateHistory();
+
+onUnitChange((unit) => {
+  saveUnit(unit);
+  markUnit(unit);
+  if (currentCity) selectCity(currentCity);
+});
+
+markUnit(getUnit());

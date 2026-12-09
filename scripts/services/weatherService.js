@@ -1,8 +1,8 @@
 import { WEATHER_CODES } from '../config.js';
 import { getCurrentWeather } from '../api/weatherApi.js';
 
-export async function getWeather(city) {
-  const data = await getCurrentWeather(city.latitude, city.longitude);
+export async function getWeather(city, unit) {
+  const data = await getCurrentWeather(city.latitude, city.longitude, unit);
   const { current, current_units: units } = data;
 
   return {
