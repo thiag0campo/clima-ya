@@ -4,7 +4,8 @@ import { getWeather } from './services/weatherService.js';
 import { renderResults, hideResults } from './ui/resultsList.js';
 import { renderWeather, hideWeather } from './ui/weatherCard.js';
 import { showMessage, setLoading } from './ui/status.js';
-
+import { getHistory, addToHistory, removeFromHistory } from './services/HistoryService.js';
+import { renderHistory } from './ui/historyList.js';
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
 
@@ -58,6 +59,8 @@ async function selectCity(city) {
   try {
     const weather = await getWeather(city);
     renderWeather(weather);
+    addToHistory(city);
+updateHistory();
     showMessage('');
   } catch (error) {
     console.error(error);
@@ -66,3 +69,11 @@ async function selectCity(city) {
     setLoading(false);
   }
 }
+function updateHistory() {
+  renderHistory(getHistory(), selectCity, (id) => {
+    removeFromHistory(id);
+    updateHistory();
+  });
+}
+
+updateHistory();

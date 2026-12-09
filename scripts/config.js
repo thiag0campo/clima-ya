@@ -1,6 +1,8 @@
 export const CONFIG = {
   GEOCODING_URL: 'https://geocoding-api.open-meteo.com/v1/search',
   FORECAST_URL: 'https://api.open-meteo.com/v1/forecast',
+  HISTORY_KEY: 'climaya-history',
+MAX_HISTORY: 5,
   MIN_QUERY_LENGTH: 2,
   MAX_RESULTS: 10,
   LANGUAGE: 'es',
