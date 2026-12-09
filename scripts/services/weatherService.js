@@ -9,7 +9,7 @@ export async function getWeather(city) {
     name: city.name,
     location: [city.admin1, city.country].filter(Boolean).join(', '),
     temperature: `${current.temperature_2m} ${units.temperature_2m}`,
-    description: WEATHER_CODES[current.weather_code] ?? 'Estado desconocido',
+    description: WEATHER_CODES[current.weather_code] ?? 'Codigo no reconocido',
     wind: `${current.wind_speed_10m} ${units.wind_speed_10m}`,
     gusts: current.wind_gusts_10m,
     // Se corta el texto para no convertirlo a la zona horaria del navegador
