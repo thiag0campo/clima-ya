@@ -8,6 +8,7 @@ MAX_HISTORY: 5,
   LANGUAGE: 'es',
   UNIT_KEY: 'climaya-unit',
 DEFAULT_UNIT: 'celsius',
+GUST_ALERT_KMH: 40,
 };
 
 export const WEATHER_CODES = {

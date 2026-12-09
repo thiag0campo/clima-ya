@@ -8,6 +8,7 @@ import { getHistory, addToHistory, removeFromHistory } from './services/HistoryS
 import { renderHistory } from './ui/historyList.js';
 import { getUnit, saveUnit } from './services/unitService.js';
 import { markUnit, onUnitChange } from './ui/unitSelector.js';
+import { renderGusts, hideGusts } from './ui/gustCard.js';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
@@ -18,6 +19,7 @@ form.addEventListener('submit', async (event) => {
   showMessage('');
   hideResults();
   hideWeather();
+  hideGusts();
   currentCity = null;
 
   const name = input.value.trim();
@@ -59,12 +61,14 @@ async function selectCity(city) {
     currentCity = city;
   hideResults();
   hideWeather();
+  hideGusts();
   setLoading(true);
   showMessage('Cargando información del clima...');
 
   try {
    const weather = await getWeather(city, getUnit());
     renderWeather(weather);
+    renderGusts(weather);
     addToHistory(city);
 updateHistory();
     showMessage('');
