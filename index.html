@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima Ya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Clima Ya</h1>
+
+    <form id="search-form">
+      <label for="city-input">Ciudad</label>
+      <input type="text" id="city-input" placeholder="Ej: Armenia" autocomplete="off">
+      <button type="submit" id="search-button">Buscar</button>
+    </form>
+
+    <div id="unit-selector">
+      <button type="button" data-unit="celsius">°C</button>
+      <button type="button" data-unit="fahrenheit">°F</button>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <section id="results" class="card" hidden>
+      <h2>Selecciona la ciudad</h2>
+      <ul id="results-list"></ul>
+    </section>
+
+    <section id="weather" class="card" hidden></section>
+
+    <section id="gusts" class="card" hidden></section>
+
+    <section class="card">
+      <h2>Historial</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
