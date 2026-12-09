@@ -1,5 +1,109 @@
+:root {
+  color-scheme: dark; /* controles del navegador en modo oscuro */
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --primary: #2563eb;
+  --primary-text: #93c5fd;
+  --input-border: #64748b;
+  --alert-bg: #3b1214;
+  --alert-border: #f87171;
+  --alert-text: #fecaca;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* display: flex o grid anularía el atributo hidden */
+[hidden] { display: none !important; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+#search-form { display: flex; flex-wrap: wrap; gap: 8px; }
+#search-form label { width: 100%; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--primary-text);
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.5; cursor: wait; }
+
+#search-button,
+button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+#unit-selector { display: flex; gap: 8px; align-self: end; }
+
+#message:empty { display: none; }
+
+.main-column { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.card h2 { margin-bottom: 8px; }
+
+.temperature { font-size: 2.5rem; font-weight: bold; }
+
+ul { list-style: none; }
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+li button:first-child { flex: 1; text-align: left; }
+
 .alert {
-  background: #fdecea;
-  border: 2px solid #b3261e;
-  color: #8c1d18;
+  background: var(--alert-bg);
+  border: 2px solid var(--alert-border);
+  color: var(--alert-text);
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+  .container { grid-template-columns: 1fr auto; }
+  h1, #message, .main-column, #history { grid-column: 1 / -1; }
+}
+
+/* Escritorio */
+@media (min-width: 900px) {
+  .container { grid-template-columns: 2fr 1fr; }
+  .main-column { grid-column: 1; }
+  #history { grid-column: 2; }
 }
