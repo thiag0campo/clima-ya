@@ -1,5 +1,6 @@
 :root {
   color-scheme: dark; /* controles del navegador en modo oscuro */
+  /* Variables CSS: se definen una vez y luego se reutilizan con var(--nombre). */
   --bg: #0f172a;
   --card: #1e293b;
   --border: #334155;
@@ -12,11 +13,13 @@
   --alert-text: #fecaca;
 }
 
+/* Quita márgenes predeterminados y hace más predecible el cálculo de tamaños. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* display: flex o grid anularía el atributo hidden */
+/* Mantiene ocultos los elementos con hidden aunque otra regla use flex o grid. */
 [hidden] { display: none !important; }
 
+/* Estilos generales de toda la página. */
 body {
   font-family: system-ui, sans-serif;
   background: var(--bg);
@@ -24,6 +27,7 @@ body {
   padding: 16px;
 }
 
+/* Diseño en cuadrícula para un elemento que tenga class="container" en el HTML. */
 .container {
   max-width: 900px;
   margin: 0 auto;
@@ -32,9 +36,11 @@ body {
   align-items: start;
 }
 
+/* El formulario acomoda el campo y el botón en una fila con espacio entre ellos. */
 #search-form { display: flex; flex-wrap: wrap; gap: 8px; }
 #search-form label { width: 100%; }
 
+/* El campo puede crecer para ocupar el espacio libre. */
 input {
   flex: 1;
   min-width: 0;
@@ -46,6 +52,7 @@ input {
   border-radius: 6px;
 }
 
+/* Apariencia común para los botones. */
 button {
   padding: 10px 14px;
   font-size: 1rem;
@@ -56,8 +63,10 @@ button {
   cursor: pointer;
 }
 
+/* Los controles desactivados se ven opacos y muestran que están ocupados. */
 button:disabled { opacity: 0.5; cursor: wait; }
 
+/* Resalta el botón de búsqueda y la unidad que está seleccionada. */
 #search-button,
 button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 
@@ -65,8 +74,10 @@ button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 
 #message:empty { display: none; }
 
+/* Pone los elementos principales en una columna y deja espacio entre ellos. */
 .main-column { display: flex; flex-direction: column; gap: 16px; }
 
+/* Estilo compartido por los paneles de resultados, clima, ráfagas e historial. */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -95,13 +106,14 @@ li button:first-child { flex: 1; text-align: left; }
   color: var(--alert-text);
 }
 
-/* Tablet */
+/* Desde 600px, el diseño .container puede distribuir contenido en dos columnas.
+   Las reglas de columnas solo aplican si el HTML usa class="container". */
 @media (min-width: 600px) {
   .container { grid-template-columns: 1fr auto; }
   h1, #message, .main-column, #history { grid-column: 1 / -1; }
 }
 
-/* Escritorio */
+/* En pantallas anchas, .container reserva una columna lateral para el historial. */
 @media (min-width: 900px) {
   .container { grid-template-columns: 2fr 1fr; }
   .main-column { grid-column: 1; }

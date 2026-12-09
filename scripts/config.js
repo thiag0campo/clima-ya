@@ -1,16 +1,22 @@
 export const CONFIG = {
+  // CONFIG reúne valores que se reutilizan en varios archivos.
+  // Estas direcciones pertenecen a los servicios externos de Open-Meteo.
   GEOCODING_URL: 'https://geocoding-api.open-meteo.com/v1/search',
   FORECAST_URL: 'https://api.open-meteo.com/v1/forecast',
+  // Estas claves son los nombres con que el navegador guarda los datos.
   HISTORY_KEY: 'climaya-history',
-MAX_HISTORY: 5,
+  MAX_HISTORY: 5, // Cantidad máxima de ciudades que se conservan en el historial.
   MIN_QUERY_LENGTH: 2,
   MAX_RESULTS: 10,
   LANGUAGE: 'es',
   UNIT_KEY: 'climaya-unit',
-DEFAULT_UNIT: 'celsius',
-GUST_ALERT_KMH: 40,
+  DEFAULT_UNIT: 'celsius',
+  // El umbral se compara con las ráfagas devueltas por la API en km/h.
+  GUST_ALERT_KMH: 40,
 };
 
+// En este objeto, cada número identifica un tipo de clima de Open-Meteo.
+// El texto asociado es la descripción en español que se muestra en la página.
 export const WEATHER_CODES = {
   0: 'Cielo despejado',
   1: 'Mayormente despejado',

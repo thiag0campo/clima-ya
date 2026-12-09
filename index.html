@@ -1,43 +1,64 @@
 <!DOCTYPE html>
+<!-- La declaración anterior indica al navegador que use el estándar HTML actual. -->
+<!-- lang ayuda al navegador y a lectores de pantalla a identificar el idioma. -->
 <html lang="es">
 <head>
+  <!-- Permite mostrar correctamente acentos y otros caracteres del español. -->
   <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho de celulares y otros dispositivos. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clima Ya</title>
+  <!-- Carga los estilos visuales definidos en el archivo CSS. -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+ <!-- Agrupa el contenido principal de la aplicación. -->
  <div class="main-column">
     <h1>Clima Ya</h1>
 
+    <!-- El formulario permite buscar una ciudad al presionar Enter o el botón.
+         Su id permite que JavaScript encuentre este formulario y escuche su envío. -->
     <form id="search-form">
+      <!-- for="city-input" conecta esta etiqueta con el campo que tiene ese id. -->
       <label for="city-input">Ciudad</label>
+      <!-- placeholder es una sugerencia; el texto real lo escribe la persona. -->
       <input type="text" id="city-input" placeholder="Ej: Armenia" autocomplete="off">
+      <!-- type="submit" hace que el botón envíe el formulario. -->
       <button type="submit" id="search-button">Buscar</button>
     </form>
 
+    <!-- data-unit guarda un valor que JavaScript puede leer para saber
+         qué unidad representa cada botón. -->
     <div id="unit-selector">
       <button type="button" data-unit="celsius">°C</button>
       <button type="button" data-unit="fahrenheit">°F</button>
     </div>
 
+    <!-- JavaScript escribe aquí mensajes de carga, error o resultado.
+         aria-live también anuncia esos cambios a lectores de pantalla. -->
     <p id="message" aria-live="polite"></p>
 
+    <!-- hidden hace que el navegador no muestre esta sección inicialmente.
+         JavaScript la revela cuando encuentra ciudades. -->
     <section id="results" class="card" hidden>
       <h2>Selecciona la ciudad</h2>
+      <!-- JavaScript crea dentro de esta lista un botón por cada coincidencia. -->
       <ul id="results-list"></ul>
     </section>
 
+    <!-- Estos paneles vacíos se llenan con datos desde JavaScript. -->
     <section id="weather" class="card" hidden></section>
-
     <section id="gusts" class="card" hidden></section>
 
+    <!-- El historial se guarda en el navegador y JavaScript dibuja aquí sus filas. -->
     <section id="history" class="card">
-  <h2>Historial</h2>
-  <ul id="history-list"></ul>
-</section>
+      <h2>Historial</h2>
+      <ul id="history-list"></ul>
+    </section>
   </div>
 
+  <!-- Este es el punto de entrada: carga main.js al terminar de leer el HTML.
+       type="module" permite que ese archivo importe funciones de otros archivos. -->
   <script type="module" src="scripts/main.js"></script>
 </body>
 </html>
