@@ -1,6 +1,8 @@
 import { CONFIG } from './config.js';
 import { searchCities } from './api/geocodingAPI.js';
 import { renderResults, hideResults } from './ui/resultsList.js';
+import { getWeather } from './services/weatherService.js';
+import { renderWeather, hideWeather } from './ui/weatherCard.js';
 
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#city-input');
@@ -10,6 +12,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   message.textContent = '';
     hideResults();
+    hideWeather();
 
   const name = input.value.trim();
 
@@ -38,7 +41,15 @@ renderResults(cities, selectCity);
   }
 });
 
-function selectCity(city) {
+async function selectCity(city) {
   hideResults();
-  console.log(city.name, city.latitude, city.longitude);
+  message.textContent = '';
+
+  try {
+    const weather = await getWeather(city);
+    renderWeather(weather);
+  } catch (error) {
+    console.error(error);
+    message.textContent = 'No fue posible obtener el clima. Intenta de nuevo.';
+  }
 }
